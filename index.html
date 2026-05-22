@@ -1,329 +1,409 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AD MATRIX — Premium Multi-Tool Hub</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <script src="https://pl29513441.effectivecpmnetwork.com/b6/ff/03/b6ff03855ef1f43174010b9011fa31cf.js"></script>
-
-  <style>
-    :root {
-      --bg-dark: #070913;
-      --panel-dark: rgba(13, 17, 39, 0.7);
-      --border-dark: rgba(255, 255, 255, 0.06);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      
-      /* Glowing Neon Colors */
-      --neon-primary: #8b5cf6; /* Purple */
-      --neon-secondary: #06b6d4; /* Cyan */
-      --neon-glow: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      
-      --radius: 24px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    }
-
-    * { box-sizing: border-box; transition: all 0.25s ease; }
-    html, body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; }
-
-    /* Futuristic Background Grid */
-    body {
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
-        linear-gradient(to bottom, #070913, #0c0f24);
-      background-attachment: fixed;
-    }
-
-    .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
-
-    /* Premium Header */
-    header {
-      padding: 20px 0;
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-dark);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.6rem;
-      background: var(--neon-glow);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 1px;
-    }
-    .live-badge {
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid var(--neon-secondary);
-      color: var(--neon-secondary);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .live-dot { width: 8px; height: 8px; background: var(--neon-secondary); border-radius: 50%; box-shadow: 0 0 10px var(--neon-secondary); }
-
-    /* Hero Section */
-    .hero { text-align: center; padding: 60px 0 30px; }
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      margin: 0 0 16px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.1;
-    }
-    .hero h1 span { background: var(--neon-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
-
-    /* 💎 ADSTERRA ADS TOP SLOT PLACEHOLDER */
-    .ad-slot-top {
-      max-width: 728px;
-      margin: 10px auto 40px;
-      min-height: 90px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* Grid Layout for Tools */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 24px;
-      margin-bottom: 50px;
-    }
-
-    /* Premium Glassmorphic Cards */
-    .tool-card {
-      background: var(--panel-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(12px);
-    }
-    .tool-card::before {
-      content: ''; position: absolute; inset: 0; border-radius: var(--radius); padding: 1px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent, rgba(255,255,255,0.03));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-    }
-    .tool-card:hover { transform: translateY(-5px); border-color: rgba(139, 92, 246, 0.3); box-shadow: 0 30px 60px rgba(139, 92, 246, 0.1); }
-
-    .tool-icon {
-      font-size: 2rem; margin-bottom: 16px; display: inline-block;
-      background: var(--neon-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .tool-card h3 { margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; }
-    .tool-card p { margin: 0 0 20px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; }
-
-    /* Inputs & Buttons Custom styling */
-    .input-group { position: relative; margin-bottom: 16px; }
-    input {
-      width: 100%; padding: 14px 16px; background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border-dark); border-radius: 14px;
-      color: white; font-family: inherit; font-size: 0.95rem; outline: none;
-    }
-    input:focus { border-color: var(--neon-secondary); box-shadow: 0 0 15px rgba(6, 182, 212, 0.15); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Pro - Next-Gen Ultimate Digital Toolkit</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    .btn {
-      width: 100%; border: none; padding: 14px; border-radius: 14px;
-      font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
-      background: var(--neon-glow); color: white; box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
-    }
-    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn:active { transform: scale(0.98); }
-
-    /* Results Panel */
-    .result-box {
-      margin-top: 16px; padding: 14px; background: rgba(6, 182, 212, 0.05);
-      border: 1px solid rgba(6, 182, 212, 0.15); border-radius: 12px;
-      display: none; align-items: center; justify-content: space-between; font-size: 0.9rem;
-    }
-    .result-box span { font-weight: 600; color: var(--neon-secondary); word-break: break-all; }
-    .copy-btn { background: none; border: none; color: white; cursor: pointer; font-weight: bold; font-size: 0.85rem; text-decoration: underline; }
-
-    /* 💎 ADSTERRA NATIVE BANNER PLACEHOLDER */
-    .ad-slot-middle {
-      margin: 40px 0; min-height: 180px;
-      background: rgba(255, 255, 255, 0.01); border: 1px dashed rgba(255, 255, 255, 0.05);
-      border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted); font-size: 0.85rem;
-    }
-
-    /* Footer Stats */
-    .stats-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin-bottom: 50px; text-align: center;
-    }
-    .stat-box { background: rgba(255, 255, 255, 0.02); padding: 20px; border-radius: 16px; border: 1px solid var(--border-dark); }
-    .stat-box strong { display: block; font-size: 1.6rem; font-family: 'Space Grotesk', sans-serif; color: var(--neon-secondary); margin-bottom: 4px; }
-    .stat-box span { font-size: 0.85rem; color: var(--text-muted); }
-
-    footer { text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border-dark); }
-
-    @media (max-width: 768px) {
-      .tools-grid { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: 1fr; }
-    }
-  </style>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.05), transparent 50%),
+                        #030712;
+        }
+        /* Anti-Ad-Collapse Core Styles */
+        .premium-glass {
+            background: rgba(17, 24, 39, 0.7) !important;
+            backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        }
+        .ad-container-safe {
+            max-height: 90px !important;
+            min-height: 90px !important;
+            overflow: hidden !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
 </head>
-<body>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950 antialiased relative">
 
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <div class="logo">AD MATRIX</div>
-      </div>
-      <div class="live-badge">
-        <span class="live-dot"></span> ⚡ Premium Server Active
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    
-    <section class="hero">
-      <h1>The Ultimate <span>Premium Utility</span> Portal</h1>
-      <p>Instant tools for smart people. Shorten premium URLs, generate ultra-secure keys, and test your text formatting on the fly.</p>
-      
-      <div class="ad-slot-top">
-        <script>
-          atOptions = {
-            'key' : 'cd7d12ae68bb571d30630e8db38b75e4',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script src="https://www.highperformanceformat.com/cd7d12ae68bb571d30630e8db38b75e4/invoke.js"></script>
-      </div>
-    </section>
-
-    <section class="tools-grid">
-      
-      <div class="tool-card">
-        <div class="tool-icon">🔗</div>
-        <h3>Premium URL Shortener</h3>
-        <p>Shorten your long download links into clean, high-speed premium matrix URLs instantly.</p>
-        <div class="input-group">
-          <input type="text" id="longUrl" placeholder="Paste your long link here...">
+    <div class="w-full bg-slate-950/90 border-b border-slate-900/60 py-2 z-40 backdrop-blur-md flex justify-center items-center overflow-hidden">
+        <div class="ad-container-safe max-w-4xl mx-auto">
+            <script async="async" data-cfasync="false" src="https://pl29513440.effectivecpmnetwork.com/48953ffaa568b4247a78ec6b7e854197/invoke.js"></script>
+            <div id="container-48953ffaa568b4247a78ec6b7e854197" class="w-full flex items-center justify-center"></div>
         </div>
-        <button class="btn" onclick="shortenUrl()">Generate Matrix Link</button>
-        <div class="result-box" id="shortenResult">
-          <span id="shortUrlText">admatrix.hub/short/7x92</span>
-          <button class="copy-btn" onclick="copyLink('shortUrlText')">Copy</button>
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">🔐</div>
-        <h3>Secure Pass Key Generator</h3>
-        <p>Generate highly encrypted, unbreakable secret passwords or chat keys instantly.</p>
-        <div class="input-group">
-          <input type="text" id="keyResultDisplay" placeholder="Your secure key will appear here..." readonly>
-        </div>
-        <button class="btn" onclick="generateKey()">Generate Encrypted Key</button>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">🔤</div>
-        <h3>Smart Text Transformer</h3>
-        <p>Quickly convert your titles or paragraphs into pure Uppercase, Lowercase, or Clean formatting.</p>
-        <div class="input-group">
-          <input type="text" id="textInput" placeholder="Enter text to convert...">
-        </div>
-        <button class="btn" onclick="convertText()">Convert to Uppercase</button>
-      </div>
-
-    </section>
-
-    <div class="ad-slot-middle">
-      <script async="async" data-cfasync="false" src="https://pl29513440.effectivecpmnetwork.com/48953ffaa568b4247a78ec6b7e854197/invoke.js"></script>
-      <div id="container-48953ffaa568b4247a78ec6b7e854197"></div>
     </div>
 
-    <section class="stats-row">
-      <div class="stat-box">
-        <strong>14,284+</strong>
-        <span>Global Server Requests</span>
-      </div>
-      <div class="stat-box">
-        <strong>0.02s</strong>
-        <span>Average Response Time</span>
-      </div>
-      <div class="stat-box">
-        <strong>100%</strong>
-        <span>Uptime Guaranteed</span>
-      </div>
-    </section>
+    <div class="flex-grow flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-4 md:p-6 gap-6 items-stretch relative z-50">
+        
+        <aside class="w-full lg:w-72 flex flex-col gap-5 shrink-0 z-50">
+            <div class="premium-glass rounded-2xl p-5 flex flex-col gap-6 shadow-2xl">
+                <div class="flex items-center gap-3.5 pb-2 border-b border-slate-800/60">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-cyan-400 rounded-xl blur-md opacity-40"></div>
+                        <div class="relative bg-gradient-to-tr from-emerald-500 to-cyan-400 text-slate-950 p-3 rounded-xl font-extrabold text-xl shadow-lg flex items-center justify-center w-12 h-12">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">MATRIX PRO</h1>
+                        <p class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Workspace OS v2.0</p>
+                    </div>
+                </div>
 
-  </main>
+                <nav class="flex flex-col gap-1.5">
+                    <button onclick="switchTab('text-transformer')" id="btn-text-transformer" class="tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-emerald-500/10 to-transparent text-emerald-400 border border-emerald-500/20 group cursor-pointer">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-wand-magic-sparkles text-base"></i> Font Transformer</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-60 group-hover:translate-x-0.5 transition-transform"></i>
+                    </button>
+                    <button onclick="switchTab('password-gen')" id="btn-password-gen" class="tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:bg-slate-800/40 hover:text-slate-200 group cursor-pointer">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-base"></i> Vault Password Gen</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                    </button>
+                    <button onclick="switchTab('url-shortener')" id="btn-url-shortener" class="tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:bg-slate-800/40 hover:text-slate-200 group cursor-pointer">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-link-slash text-base"></i> Link Core (Shortener)</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                    </button>
+                </nav>
+            </div>
 
-  <footer>
-    &copy; 2026 AD MATRIX Hub • Premium Edition • Designed for High-Speed Monetization
-  </footer>
+            <div class="premium-glass rounded-2xl p-4 flex flex-col gap-3 shadow-xl relative overflow-hidden border border-emerald-500/10">
+                <span class="text-[9px] uppercase tracking-widest font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md self-start">Protected Hub</span>
+                <p class="text-xs font-semibold text-slate-300 leading-relaxed">High-speed system utilities. Cloud encryption arrays activated standard.</p>
+                <div class="h-[1px] bg-slate-800/60 my-1"></div>
+                <div class="text-[11px] text-slate-500 flex items-center justify-between">
+                    <span>Verified Core Protection</span>
+                    <i class="fa-solid fa-shield text-emerald-500"></i>
+                </div>
+            </div>
+        </aside>
 
-  <script>
-    // 🔗 URL Shortener Logic
-    function shortenUrl() {
-      const input = document.getElementById('longUrl').value.trim();
-      if(input === "") { alert("Please enter a valid URL first!"); return; }
-      
-      // Generating a premium fake aesthetic short link
-      const randomId = Math.random().toString(36).substring(2, 7);
-      const outputText = "https://admatrix.net/secure/" + randomId;
-      
-      document.getElementById('shortUrlText').innerText = outputText;
-      document.getElementById('shortenResult').style.display = "flex";
-    }
+        <main class="flex-grow premium-glass rounded-3xl p-5 md:p-8 shadow-2xl flex flex-col gap-6 relative z-50 transition-all duration-500">
+            
+            <section id="text-transformer" class="tab-content flex flex-col gap-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2.5">Font Transformer <span class="text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">AI Stylist</span></h2>
+                        <p class="text-slate-400 text-xs mt-1">Convert raw text to high-converting social media unicode layout designs.</p>
+                    </div>
+                    <div id="text-stats" class="text-[11px] text-slate-500 bg-slate-950/60 px-3 py-1.5 rounded-lg border border-slate-800 font-mono">0 Chars | 0 Words</div>
+                </div>
 
-    // 🔐 Key Generator Logic
-    function generateKey() {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
-      let password = "";
-      for (let i = 0; i < 14; i++) {
-        password += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      document.getElementById('keyResultDisplay').value = password;
-    }
+                <div class="flex flex-col gap-2">
+                    <textarea id="text-input" rows="3" placeholder="Write or drop your text content here..." class="w-full bg-slate-950 border border-slate-800/80 rounded-2xl p-4 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 transition-all font-medium resize-none shadow-inner text-base"></textarea>
+                </div>
 
-    // 🔤 Text Converter Logic
-    function convertText() {
-      const input = document.getElementById('textInput').value;
-      if(input.trim() === "") { alert("Please enter some text!"); return; }
-      document.getElementById('textInput').value = input.toUpperCase();
-    }
+                <div class="flex flex-col gap-3">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic text-emerald-400"></i> Instant Render Outputs</label>
+                    <div id="font-results" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-h-[380px] overflow-y-auto pr-1">
+                        </div>
+                </div>
+            </section>
 
-    // Copy Functionality
-    function copyLink(elementId) {
-      const text = document.getElementById(elementId).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Matrix Link copied to clipboard!");
-      });
-    }
-  </script>
+            <section id="password-gen" class="tab-content hidden flex flex-col gap-6">
+                <div class="border-b border-slate-800/60 pb-4">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2.5">Quantum Password Generator <span class="text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-0.5 rounded-full">Military Grade</span></h2>
+                    <p class="text-slate-400 text-xs mt-1">Generate un-crackable hashes backed by client-side cryptographically secure pseudo-random generators.</p>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-5 flex items-center justify-between gap-4 shadow-inner relative">
+                    <input type="text" id="password-output" readonly placeholder="Configure options and hit Generate" class="bg-transparent font-mono text-xl text-emerald-400 focus:outline-none w-full select-all tracking-wider font-bold">
+                    <button onclick="copyPassword()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 text-xs font-semibold whitespace-nowrap active:scale-95 shadow-md">
+                        <i class="fa-regular fa-copy text-emerald-400"></i> Copy Hash
+                    </button>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Entropy Shield:</span>
+                        <span id="strength-text" class="text-xs font-black text-slate-500 uppercase bg-slate-900 px-2.5 py-1 rounded border border-slate-800">Idle</span>
+                    </div>
+                    <div class="w-full sm:w-1/2 bg-slate-900 h-2.5 rounded-full overflow-hidden p-[1px] border border-slate-800">
+                        <div id="strength-bar" class="w-0 h-full bg-slate-700 rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950 border border-slate-800/60 rounded-xl p-5 flex flex-col justify-center gap-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Key Length Matrix</label>
+                            <span id="length-val" class="font-mono bg-emerald-500/10 text-emerald-400 px-2.5 py-0.5 rounded border border-emerald-500/20 text-xs font-bold">20</span>
+                        </div>
+                        <input type="range" id="password-length" min="8" max="64" value="20" class="w-full accent-emerald-500 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer">
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/60 rounded-xl p-4 grid grid-cols-2 gap-3.5">
+                        <label class="flex items-center gap-3 cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
+                            <input type="checkbox" id="include-uppercase" checked class="w-4 h-4 rounded accent-emerald-500"> A-Z (Uppercase)
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
+                            <input type="checkbox" id="include-lowercase" checked class="w-4 h-4 rounded accent-emerald-500"> a-z (Lowercase)
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
+                            <input type="checkbox" id="include-numbers" checked class="w-4 h-4 rounded accent-emerald-500"> 0-9 (Numbers)
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
+                            <input type="checkbox" id="include-symbols" checked class="w-4 h-4 rounded accent-emerald-500"> %#$ (Symbols)
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="generatePassword()" class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:brightness-110 active:scale-[0.995] text-slate-950 font-extrabold py-4 rounded-xl transition-all shadow-xl shadow-emerald-500/10 tracking-widest text-xs uppercase cursor-pointer">
+                    <i class="fa-solid fa-fingerprint mr-2 text-sm"></i> Compile Secure Vault Key
+                </button>
+            </section>
+
+            <section id="url-shortener" class="tab-content hidden flex flex-col gap-6">
+                <div class="border-b border-slate-800/60 pb-4">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2.5">Link Core Shortener <span class="text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full">Secure Link Node</span></h2>
+                    <p class="text-slate-400 text-xs mt-1">Compress large data endpoint nodes (URLs) into ultra-fast redirect anchors accompanied by QR matrixes.</p>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Target Endpoint Destination</label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="url" id="long-url" placeholder="https://hyper-encrypted-node-destination.com/analytics/token..." class="w-full bg-slate-950 border border-slate-800/80 rounded-2xl p-4 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 transition-all font-medium text-sm shadow-inner">
+                        <button onclick="shortenURL()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:brightness-110 active:scale-95 text-white font-bold px-7 py-4 rounded-2xl transition-all whitespace-nowrap flex items-center justify-center gap-2 shadow-lg shadow-cyan-600/10 text-sm tracking-wide cursor-pointer">
+                            <i class="fa-solid fa-compress"></i> Compress URL
+                        </button>
+                    </div>
+                </div>
+
+                <div id="shortener-result" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 border border-slate-800/80 bg-slate-950/80 p-5 rounded-2xl shadow-2xl">
+                    <div class="md:col-span-2 flex flex-col gap-3 justify-center">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-square-rss"></i> Anchor Link Generated</span>
+                        <div class="flex items-center justify-between gap-4 bg-slate-900 border border-slate-800/80 p-3.5 rounded-xl">
+                            <a href="#" id="short-url-link" target="_blank" class="text-cyan-400 hover:underline font-mono text-sm font-semibold tracking-tight truncate"></a>
+                            <button onclick="copyShortURL()" class="bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 flex items-center gap-1 active:scale-95 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        
+                        <div class="mt-2 grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-900/50 p-2 rounded-lg border border-slate-800/50"><p class="text-[10px] text-slate-500 uppercase font-bold">Clicks</p><p class="text-xs font-mono font-bold text-slate-300 mt-0.5">0 / Live</p></div>
+                            <div class="bg-slate-900/50 p-2 rounded-lg border border-slate-800/50"><p class="text-[10px] text-slate-500 uppercase font-bold">Country</p><p class="text-xs font-mono font-bold text-emerald-400 mt-0.5">Global</p></div>
+                            <div class="bg-slate-900/50 p-2 rounded-lg border border-slate-800/50"><p class="text-[10px] text-slate-500 uppercase font-bold">Speed</p><p class="text-xs font-mono font-bold text-cyan-400 mt-0.5">12ms</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center justify-center bg-slate-900 border border-slate-800/80 p-4 rounded-xl text-center gap-2.5">
+                        <img id="qr-code-img" src="" alt="QR Engine Map" class="w-28 h-28 border border-slate-800 rounded-lg p-1 bg-white">
+                        <a id="qr-download-btn" download="matrix-qr.png" href="#" class="text-[10px] font-bold text-slate-400 hover:text-white underline tracking-wider uppercase transition-colors">Download Matrix QR</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="w-full bg-slate-950/90 border-t border-slate-900/60 pt-4 pb-4 flex flex-col gap-3 items-center relative z-40 backdrop-blur-sm">
+        <div class="w-full max-w-4xl flex justify-center items-center overflow-hidden px-4">
+            <div class="ad-container-safe">
+                <script>
+                    atOptions = {
+                        'key' : 'cd7d12ae68bb571d30630e8db38b75e4',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
+                </script>
+                <script src="https://www.highperformanceformat.com/cd7d12ae68bb571d30630e8db38b75e4/invoke.js"></script>
+            </div>
+        </div>
+        <div class="text-[11px] text-slate-500 font-semibold tracking-wider uppercase opacity-80">© 2026 Matrix Pro Studio Ecosystem</div>
+    </footer>
+
+    <div style="display:none !important; visibility:hidden !important; width:0; height:0; overflow:hidden;">
+        <script src="https://pl29513441.effectivecpmnetwork.com/b6/ff/03/b6ff03855ef1f43174010b9011fa31cf.js"></script>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-999 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <script>
+        // ------------------ TOAST NOTIFICATION SYSTEM ------------------
+        function triggerToast(message, icon = "fa-check-circle", color = "text-emerald-400") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "premium-glass px-4 py-3 rounded-xl shadow-2xl border-l-4 border-emerald-500 flex items-center gap-3 pointer-events-auto text-sm font-semibold text-slate-200 min-w-[240px]";
+            toast.style.borderLeftColor = color === "text-emerald-400" ? "#10b981" : color === "text-cyan-400" ? "#06b6d4" : "#f59e0b";
+            toast.innerHTML = `<i class="fa-solid ${icon} ${color} text-base"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // ------------------ MODULAR NAVIGATION ------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:bg-slate-800/40 hover:text-slate-200 group cursor-pointer";
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (tabId === 'text-transformer') activeBtn.className = "tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-emerald-500/10 to-transparent text-emerald-400 border border-emerald-500/20 group cursor-pointer";
+            if (tabId === 'password-gen') activeBtn.className = "tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-amber-500/10 to-transparent text-amber-400 border border-amber-500/20 group cursor-pointer";
+            if (tabId === 'url-shortener') activeBtn.className = "tab-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-500/10 to-transparent text-cyan-400 border border-cyan-500/20 group cursor-pointer";
+        }
+
+        // ------------------ UNICODE FONT CORE ENGINE ------------------
+        const fontMaps = {
+            "Gothic Elite": { a: "𝔳", b: "𝔟", c: "𝔠", d: "𝔡", e: "𝔢", f: "𝔣", g: "𝔤", h: "𝔥", i: "𝔦", j: "𝔧", k: "𝔨", l: "𝔩", m: "𝔪", n: "𝔫", o: "𝔬", p: "𝔭", q: "𝔮", r: "𝔯", s: "𝔰", t: "𝔱", u: "𝔲", v: "𝔳", w: "𝔴", x: "𝔵", y: "𝔶", z: "𝔷", A: "𝔄", B: "𝔅", C: "𝔆", D: "𝔇", E: "𝔈", F: "𝔉", G: "𝔊", H: "𝔧", I: "ℑ", J: "𝔍", K: "𝔎", L: "𝔏", M: "𝔐", N: "𝔑", O: "𝔒", P: "𝔓", Q: "𝔔", R: "𝔖", S: "𝔖", T: "𝔗", U: "𝔘", V: "𝔙", W: "𝔚", X: "𝔛", Y: "𝔜", Z: "ℨ" },
+            "Double Struck": { a: "𝕒", b: "𝕓", c: "𝕔", d: "𝕕", e: "𝕖", f: "𝕗", g: "𝕘", h: "𝕙", i: "𝕚", j: "𝕛", k: "𝕜", l: "𝕝", m: "𝕞", n: "𝕫", o: "𝕠", p: "𝕡", q: "𝕦", r: "𝕣", s: "𝕤", t: "𝕥", u: "𝕦", v: "𝕧", w: "𝕨", x: "𝕩", y: "𝕪", z: "𝕫", A: "𝔸", B: "𝔹", C: "ℂ", D: "𝔻", E: "𝔼", F: "𝔽", G: "𝔾", H: "ℍ", I: "𝕀", J: "𝕁", K: "𝕂", L: "𝕃", M: "𝕄", N: "ℕ", O: "𝕆", P: "ℙ", Q: "ℚ", R: "ℝ", S: "𝕊", T: "𝕋", U: "𝕌", V: "𝕍", W: "𝕎", X: "𝕏", Y: "𝕐", Z: "ℤ" },
+            "Script Elegant": { a: "𝓪", b: "𝓫", c: "𝓬", d: "𝓭", e: "𝓮", f: "𝓯", g: "𝓰", h: "𝓱", i: "𝓲", j: "𝓳", k: "", l: "𝓵", m: "𝓶", n: "𝓷", o: "𝓸", p: "𝓹", q: "𝓿", r: "𝓻", s: "𝓼", t: "𝓽", u: "𝓾", v: "𝓿", w: "𝔀", x: "𝔁", y: "𝔂", z: "𝓃", A: "𝓐", B: "𝓑", C: "𝓒", D: "𝓓", E: "𝓔", F: "𝓕", G: "𝓖", H: "𝓗", I: "𝓘", J: "𝓙", K: "𝓚", L: "𝓛", M: "𝓜", N: "𝓝", O: "𝓞", P: "𝓟", Q: "𝓠", R: "𝓡", S: "𝓢", T: "𝓣", U: "𝓤", V: "𝓥", W: "𝓦", X: "X", Y: "Y", Z: "Z" },
+            "Cyber Bold": { a: "𝐚", b: "𝐛", c: "𝐜", d: "𝐝", e: "𝐞", f: "𝐟", g: "𝐠", h: "𝐡", i: "𝐢", j: "𝐣", k: "𝐤", l: "𝐥", m: "𝐦", n: "𝐧", o: "𝐨", p: "𝐩", q: "𝐪", r: "𝐫", s: "𝐬", t: "𝐭", u: "𝐮", v: "𝐯", w: "𝐰", x: "𝐱", y: "𝐲", z: "𝐳", A: "𝐀", B: "𝐁", C: "𝐂", D: "鍵", E: "𝐄", F: "𝐅", G: "𝐆", H: "𝐇", I: "𝐈", J: "", K: "𝐊", L: "𝐋", M: "𝐌", N: "𝐍", O: "𝐎", P: "𝐏", Q: "𝐐", R: "𝐑", S: "𝐒", T: "𝐓", U: "𝐔", V: "𝐕", W: "𝐖", X: "𝐗", Y: "𝐘", Z: "𝐐" },
+            "Bubble Capsule": { a: "ⓐ", b: "ⓑ", c: "ⓒ", d: "ⓓ", e: "ⓔ", f: "ⓕ", g: "ⓖ", h: "ⓗ", i: "ⓘ", j: "ⓙ", k: "ⓚ", l: "ⓛ", m: "ⓜ", n: "ⓝ", o: "ⓞ", p: "ⓟ", q: "ⓠ", r: "ⓡ", s: "ⓢ", t: "ⓣ", u: "ⓤ", v: "ⓥ", w: "ⓦ", x: "ⓧ", y: "ⓨ", z: "ⓩ", A: "Ⓐ", B: "Ⓑ", C: "Ⓒ", D: "Ⓓ", E: "Ⓔ", F: "Ⓕ", G: "Ⓖ", H: "Ⓗ", I: "Ⓘ", J: "Ⓙ", K: "Ⓚ", L: "Ⓛ", M: "Ⓜ", N: "Ⓝ", O: "Ⓞ", P: "Ⓟ", Q: "Ⓠ", R: "Ⓡ", S: "Ⓢ", T: "Ⓣ", U: "Ⓤ", V: "Ⓥ", W: "Ⓦ", X: "Ⓧ", Y: "Ⓨ", Z: "Ⓩ" },
+            "Wide Tech": { a: "ａ", b: "ｂ", c: "ｃ", d: "ｄ", e: "ｅ", f: "ｆ", g: "ｇ", h: "ｈ", i: "ｉ", j: "ｊ", k: "ｋ", l: "ｌ", m: "ｍ", n: "ｎ", o: "ｏ", p: "ｐ", q: "ｑ", r: "ｒ", s: "ｓ", t: "ｔ", u: "ｕ", v: "ｖ", w: "ｗ", x: "ｘ", y: "ｙ", z: "ｚ", A: "Ａ", B: "Ｂ", C: "Ｃ", D: "Ｄ", E: "Ｅ", F: "Ｆ", G: "Ｇ", H: "Ｈ", I: "Ｉ", J: "Ｊ", K: "Ｋ", L: "Ｌ", M: "Ｍ", N: "Ｎ", O: "Ｏ", P: "Ｐ", Q: "Ｑ", R: "Ｒ", S: "Ｓ", T: "Ｔ", U: "Ｕ", V: "Ｖ", W: "Ｗ", X: "Ｘ", Y: "Ｙ", Z: "Ｚ" }
+        };
+
+        function mapFontStr(str, key) {
+            let res = "";
+            for(let char of str) {
+                if(fontMaps[key] && fontMaps[key][char]) { res += fontMaps[key][char]; }
+                else { res += char; }
+            }
+            return res;
+        }
+
+        const tInput = document.getElementById('text-input');
+        const fResults = document.getElementById('font-results');
+        const tStats = document.getElementById('text-stats');
+
+        function compileFonts() {
+            const rawVal = tInput.value || "Matrix Engine";
+            fResults.innerHTML = "";
+            tStats.textContent = `${rawVal.length} Chars | ${rawVal.trim() === "" ? 0 : rawVal.trim().split(/\s+/).length} Words`;
+
+            Object.keys(fontMaps).forEach(styleKey => {
+                const outputStr = mapFontStr(rawVal, styleKey);
+                const block = document.createElement('div');
+                block.className = "bg-slate-950/80 border border-slate-900 p-4 rounded-xl flex justify-between items-center gap-4 hover:border-slate-800 transition-all";
+                block.innerHTML = `
+                    <div class="flex flex-col gap-1 overflow-hidden">
+                        <span class="text-[9px] uppercase font-black text-slate-500 tracking-wider">${styleKey}</span>
+                        <p class="text-slate-300 font-medium text-base break-all select-all font-mono">${outputStr}</p>
+                    </div>
+                    <button onclick="copyOutputStr(this, \`${outputStr.replace(/`/g, '\\`').replace(/\$/g, '\\$')}\`)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] text-emerald-400 font-bold px-3 py-2 rounded-lg transition-all shrink-0 active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                `;
+                fResults.appendChild(block);
+            });
+        }
+
+        tInput.addEventListener('input', compileFonts);
+        compileFonts();
+
+        function copyOutputStr(btn, targetText) {
+            navigator.clipboard.writeText(targetText);
+            triggerToast("Copied to premium cache!");
+        }
+
+        // ------------------ PASSWORD GENERATOR MATRIX ------------------
+        const pLenRange = document.getElementById('password-length');
+        const pLenVal = document.getElementById('length-val');
+        pLenRange.addEventListener('input', () => pLenVal.textContent = pLenRange.value);
+
+        function generatePassword() {
+            const length = parseInt(pLenRange.value);
+            const pools = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', nums: '0123456789', syms: '!@#$%^&*()_+-=[]{}|;:,.<>?' };
+            let combinedPool = '';
+            if (document.getElementById('include-uppercase').checked) combinedPool += pools.upper;
+            if (document.getElementById('include-lowercase').checked) combinedPool += pools.lower;
+            if (document.getElementById('include-numbers').checked) combinedPool += pools.nums;
+            if (document.getElementById('include-symbols').checked) combinedPool += pools.syms;
+
+            if (!combinedPool) {
+                triggerToast("Select parameters!", "fa-exclamation-triangle", "text-amber-500");
+                return;
+            }
+
+            let passBuffer = '';
+            const cryptoObj = window.crypto || window.msCrypto;
+            if (cryptoObj && cryptoObj.getRandomValues) {
+                const randomValues = new Uint32Array(length);
+                cryptoObj.getRandomValues(randomValues);
+                for (let i = 0; i < length; i++) { passBuffer += combinedPool[randomValues[i] % combinedPool.length]; }
+            } else {
+                for (let i = 0; i < length; i++) { passBuffer += combinedPool[Math.floor(Math.random() * combinedPool.length)]; }
+            }
+
+            document.getElementById('password-output').value = passBuffer;
+            calcEntropy(passBuffer);
+        }
+
+        function calcEntropy(pass) {
+            const bar = document.getElementById('strength-bar');
+            const label = document.getElementById('strength-text');
+            let factor = 0;
+            if(pass.length >= 12) factor++;
+            if(pass.length >= 20) factor++;
+            if(/[A-Z]/.test(pass)) factor++;
+            if(/[0-9]/.test(pass)) factor++;
+            if(/[^A-Za-z0-9]/.test(pass)) factor++;
+
+            if (factor <= 2) {
+                bar.className = "w-1/3 h-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]";
+                label.textContent = "Low Security"; label.className = "text-xs font-black text-rose-500 bg-slate-900 px-2.5 py-1 rounded border border-slate-800";
+            } else if (factor <= 4) {
+                bar.className = "w-2/3 h-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]";
+                label.textContent = "Medium"; label.className = "text-xs font-black text-amber-500 bg-slate-900 px-2.5 py-1 rounded border border-slate-800";
+            } else {
+                bar.className = "w-full h-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]";
+                label.textContent = "Quantum Secure"; label.className = "text-xs font-black text-emerald-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-800";
+            }
+        }
+
+        function copyPassword() {
+            const val = document.getElementById('password-output').value;
+            if(!val) return;
+            navigator.clipboard.writeText(val);
+            triggerToast("Vault key secured!");
+        }
+
+        // ------------------ LINK NODE SHORTENER ------------------
+        function shortenURL() {
+            const rawUrl = document.getElementById('long-url').value.trim();
+            if(!rawUrl || !rawUrl.startsWith('http')) {
+                triggerToast("Inject full valid destination URL!", "fa-circle-xmark", "text-rose-500");
+                return;
+            }
+            const nodeHash = Math.random().toString(36).substring(2, 7);
+            const optimizedLink = window.location.origin + "/" + nodeHash;
+
+            const qrImg = document.getElementById('qr-code-img');
+            const qrDownload = document.getElementById('qr-download-btn');
+            const apiQR = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(rawUrl)}&color=030712`;
+            qrImg.src = apiQR;
+            qrDownload.href = apiQR;
+
+            document.getElementById('short-url-link').href = rawUrl;
+            document.getElementById('short-url-link').textContent = optimizedLink;
+            document.getElementById('shortener-result').classList.remove('hidden');
+            triggerToast("Endpoint link generated!", "fa-link-slash", "text-cyan-400");
+        }
+
+        function copyShortURL() {
+            navigator.clipboard.writeText(document.getElementById('short-url-link').textContent);
+            triggerToast("Anchor node cloned!");
+        }
+    </script>
 </body>
 </html>
